@@ -1,0 +1,104 @@
+{
+	"name": "AI Spreadsheet Assistant",
+	"nameLocale": {
+		"ru": "AI помощник для таблиц",
+		"fr": "Assistant IA pour feuilles de calcul",
+		"es": "Asistente de IA para hojas de cálculo",
+		"de": "KI-Assistent für Tabellen",
+		"cs": "AI asistent pro tabulky",
+		"zh": "AI 电子表格助手",
+		"pt-BR": "Assistente de IA para planilhas",
+		"sr-Cyrl-RS": "AI помоћник за табеле",
+		"sr-Latn-RS": "AI pomocnik za tabele",
+		"ja-JA": "AI スプレッドシートアシスタント",
+		"sq-AL": "Asistenti AI për spreadsheet",
+		"it": "Assistente AI per fogli di calcolo",
+		"ar-SA": "مساعد الذكاء الاصطناعي لجداول البيانات"
+	},
+
+	"guid": "asc.{8DC93CDB-B576-4F0C-B55E-FCC9C48DD008}",
+	"version": "1.0.0",
+	"minVersion": "8.2.0",
+
+	"variations": [
+		{
+			"description": "AI-powered spreadsheet assistant that converts natural language to formulas, generates charts, analyzes data, and provides insights.",
+			"descriptionLocale": {
+				"ru": "AI-помощник для таблиц, который преобразует естественный язык в формулы, создает диаграммы, анализирует данные и предоставляет аналитику.",
+				"fr": "Assistant IA pour feuilles de calcul qui convertit le langage naturel en formules, génère des graphiques, analyse les données et fournit des informations.",
+				"es": "Asistente de IA para hojas de cálculo que convierte lenguaje natural en fórmulas, genera gráficos, analiza datos y proporciona información.",
+				"de": "KI-Assistent für Tabellen, der natürliche Sprache в формулах umwandelt, Diagramme erstellt, Daten analysiert und Einblicke bietet.",
+				"cs": "AI asistent pro tabulky, který převádí přirozený jazyk na vzorce, generuje grafy, analyzuje data a poskytuje přehledy.",
+				"zh": "AI 电子表格助手，将自然语言转换为公式、生成图表、分析数据并提供见解。",
+				"pt-BR": "Assistente de IA para planilhas que converte linguagem natural em fórmulas, gera gráficos, analisa dados e fornece insights.",
+				"sr-Cyrl-RS": "AI помоћник за табеле који преводи природни језик у формуле, креира дијаграме, анализира податке и пружа увиде.",
+				"sr-Latn-RS": "AI pomocnik za tabele koji prevodi prirodni jezik u formule, kreira dijagrame, analizira podatke i pruža uvidе.",
+				"ja-JA": "自然言語を数式に変換し、グラフを生成し、データを分析し、インサイトを提供するAIスプレッドシートアシスタント。",
+				"sq-AL": "Asistenti AI për spreadsheet që konverton gjuhën natyrore në formula, gjeneron grafikë, analizon të dhëna dhe ofron ndihmë.",
+				"it": "Assistente AI per fogli di calcolo che converte il linguaggio naturale in formule, genera grafici, analizza i dati e fornisce approfondimenti.",
+				"ar-SA": "مساعد الذكاء الاصطناعي لجداول البيانات الذي يحول اللغة الطبيعية إلى صيغ، وينشئ المخططات، ويحلل البيانات، ويقدم رؤى."
+			},
+			"url": "index.html",
+			"icons": "resources/%theme-type%(light|dark)/icon%scale%(default).%extension%(png)",
+			"isViewer": false,
+			"EditorsSupport": ["cell"],
+			"type": "panel",
+			"initDataType": "none",
+			"buttons": [
+				{
+					"text": "Apply",
+					"primary": true,
+					"textLocale": {
+						"ru": "Применить",
+						"fr": "Appliquer",
+						"es": "Aplicar",
+						"de": "Übernehmen",
+						"cs": "Použít",
+						"it": "Applica",
+						"sq-AL": "Apliko",
+						"sr-Cyrl-RS": "Примени",
+						"sr-Latn-RS": "Primeni",
+						"zh": "应用"
+					},
+					"isViewer": false
+				},
+				{
+					"text": "Cancel",
+					"primary": false,
+					"textLocale": {
+						"ru": "Отмена",
+						"fr": "Annuler",
+						"es": "Cancelar",
+						"de": "Abbrechen",
+						"cs": "Zrušit",
+						"it": "Annulla",
+						"sq-AL": "Anulo",
+						"sr-Cyrl-RS": "Откажи",
+						"sr-Latn-RS": "Otkaži",
+						"zh": "取消"
+					}
+				}
+			],
+			"events": [],
+
+			"store": {
+				"background": {
+					"light": "linear-gradient(90deg, #4F6BED 0%, #3A56D4 102.01%)",
+					"dark": "linear-gradient(90deg, #4F6BED 0%, #3A56D4 102.01%)"
+				},
+				"screenshots": [
+					"resources/store/screenshots/screen_1.png",
+					"resources/store/screenshots/screen_2.png",
+					"resources/store/screenshots/screen_3.png"
+				],
+				"icons": {
+					"light": "resources/store/icons",
+					"dark": "resources/store/icons"
+				},
+				"categories": ["specAbilities", "work", "recommended"]
+			}
+		}
+	],
+
+	"onlyofficeScheme": true
+}
