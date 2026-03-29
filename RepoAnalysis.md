@@ -1,37 +1,35 @@
 # ONLYOFFICE Plugin Marketplace — Repository Analysis
 
-> A comprehensive guide for Comfac-Global-Group staff and interns to understand the ONLYOFFICE plugin ecosystem, its architecture, and how to develop and contribute plugins.
+> A comprehensive technical guide for Comfac-Global-Group staff and interns to understand the ONLYOFFICE plugin marketplace architecture, plugin development, and contribution processes.
 
 ---
 
 ## 1. What Is This Project?
 
-This is the official **ONLYOFFICE Plugin Marketplace** repository that contains:
+This is the official **ONLYOFFICE Plugin Marketplace** repository (`onlyoffice.github.io`), which serves as:
 
-- **Plugin code** for all official ONLYOFFICE plugins (sdkjs-plugins/)
-- **Plugin Manager** interface for managing plugins within ONLYOFFICE Docs (store/)
-- **Documentation and resources** for plugin development and deployment
+- **Central plugin repository** – Contains source code for all official ONLYOFFICE plugins
+- **Plugin Manager UI** – React-based interface for browsing, installing, and managing plugins within ONLYOFFICE editors
+- **Plugin development toolkit** – Build tools, packaging scripts, and development resources
+- **Documentation** – Guides and references for plugin developers
 
 **Key facts:**
 - **Repository:** `onlyoffice.github.io`
-- **Upstream:** https://github.com/ONLYOFFICE/onlyoffice.github.io
-- **Our Fork:** https://github.com/Comfac-Global-Group/onlyoffice.github.io
+- **Upstream:** `https://github.com/ONLYOFFICE/onlyoffice.github.io`
+- **Our Fork:** `https://github.com/Comfac-Global-Group/onlyoffice.github.io`
 - **License:** Apache-2.0
-- **Primary Language:** JavaScript (frontend plugins)
+- **Primary Language:** JavaScript (frontend plugins), Python (packaging tools)
 - **Purpose:** Central repository for ONLYOFFICE Document Editor plugins
 
----
+**Relationship to Other ONLYOFFICE Projects:**
 
-## 2. Relationship to Other ONLYOFFICE Projects
+1. **ONLYOFFICE Docs (Document Server)** – The core editor engine that loads plugins at runtime
+2. **onlyoffice-nextcloud** – Nextcloud integration (separate repository)
+3. **ONLYOFFICE Desktop Editors** – Desktop applications that also use the same plugin ecosystem
+4. **ONLYOFFICE Plugin SDK** – API documentation and examples at `https://api.onlyoffice.com/plugin/`
 
-This repository is part of the broader ONLYOFFICE ecosystem:
-
-1. **ONLYOFFICE Docs (Document Server)** — The core editor engine that loads plugins
-2. **onlyoffice-nextcloud** — Nextcloud integration (separate repository we analyzed earlier)
-3. **onlyoffice.github.io** — Plugin Marketplace (this repository)
-4. **ONLYOFFICE Desktop Editors** — Desktop applications that can also use plugins
-
-**Plugin Flow:** Plugins developed here → Distributed via Plugin Marketplace → Loaded by ONLYOFFICE Docs → Accessed by users via Nextcloud/other integrations
+**Plugin Flow:**
+Plugins developed in this repository → Packaged and deployed to Plugin Marketplace → Downloaded by ONLYOFFICE Docs/Desktop Editors → Loaded into editor UI → Users interact via toolbar buttons, sidebars, or context menus
 
 ---
 
@@ -39,48 +37,87 @@ This repository is part of the broader ONLYOFFICE ecosystem:
 
 ```
 onlyoffice.github.io/
-├── sdkjs-plugins/           # All ONLYOFFICE plugins (core directory)
-│   ├── content/             # Plugin categories
-│   │   ├── ai/              # AI plugins (ChatGPT, translation, etc.)
-│   │   ├── diagrams/        # Diagram tools
-│   │   ├── icons/           # Icon libraries
-│   │   ├── macros/          # Macro plugins
-│   │   ├── themes/          # Theme plugins
-│   │   ├── wordpress/       # WordPress integration
-│   │   ├── youtube/         # YouTube embedding
-│   │   └── zotero/          # Reference manager
+│
+├── sdkjs-plugins/           # All plugin source code (core directory)
+│   ├── content/             # Plugin categories (ai/, diagrams/, icons/, etc.)
 │   ├── themes/              # Theme files
-│   ├── macros/              # Macro files
+│   ├── macros/              # Macro plugins  
 │   └── samples/             # Example plugins
-├── store/                   # Plugin Manager interface
-│   ├── src/                 # React components for plugin management UI
+│
+├── store/                   # Plugin Manager UI (React application)
+│   ├── src/                 # React components
 │   ├── public/              # Static assets
 │   ├── scripts/             # Build and deployment scripts
-│   └── config/              # Configuration files
-├── embed/                   # Embedding resources
-├── discussions-icons/       # Icons for discussions
-├── packer/                  # Plugin packaging utilities
-├── storybook/               # UI component documentation
+│   ├── config/              # Configuration files
+│   ├── plugin-dev/          # Development tools for testing plugins
+│   └── vendor/              # Third-party dependencies
+│
+├── embed/                   # Embedding resources (likely for embedding plugin manager)
+├── discussions-icons/       # Icons for discussion forums
+├── packer/                  # Plugin packaging utilities (Python scripts)
+├── storybook/               # UI component documentation (likely for store components)
 ├── .github/                 # CI/CD workflows
-├── .gitignore
-├── LICENSE                  # Apache 2.0
+├── .gitattributes           # Git configuration (marks internal docs as export-ignore)
+├── LICENSE                  # Apache 2.0 license
 └── README.md                # Project overview
 ```
 
-### Key Directories Explained:
+### 2.1 sdkjs-plugins/ – Plugin Source Code
 
-**sdkjs-plugins/**: Contains all plugin code. Each plugin has:
-- `config.json` — Plugin metadata (name, version, dependencies)
-- `plugin.js` — Main plugin logic
-- `index.html` — Optional UI
-- `styles.css` — Plugin styling
-- `translations/` — Localization files
+**content/** – Contains all plugins organized by category:
+- `ai/` – AI assistants (ChatGPT, translation, grammar check, etc.)
+- `diagrams/` – Diagram tools (Draw.io, etc.)
+- `icons/` – Icon libraries
+- `themes/` – Editor theme plugins
+- `macros/` – Macro plugins
+- `wordpress/` – WordPress integration
+- `youtube/` – YouTube embedding
+- `zotero/` – Reference manager
+- ...and 30+ other categories
 
-**store/**: The Plugin Manager that users interact with within ONLYOFFICE Docs. Provides:
-- Plugin listing and search
-- Installation/removal interface
-- Plugin configuration UI
-- Update management
+Each plugin directory contains:
+- `config.json` – Plugin manifest (name, version, GUID, dependencies)
+- `plugin.js` – Main plugin logic (or `pluginCode.js`)
+- `index.html` – User interface (optional)
+- `styles.css` – Styling
+- `translations/` – Localization files
+- `resources/` – Icons, images, screenshots
+- `deploy/` – Packaged plugin files (`.plugin` archive)
+- `.dev/` – Development files (helper scripts, test data)
+
+**themes/**, **macros/**, **samples/** – Legacy or specialized plugin types.
+
+### 2.2 store/ – Plugin Manager UI
+
+A React application that provides the marketplace interface within ONLYOFFICE editors:
+
+- **src/** – React components for plugin listing, search, installation, configuration
+- **public/** – Static HTML, CSS, and assets
+- **scripts/** – Build scripts using Google Closure Compiler
+- **config/** – Configuration files including `config.json` listing all available plugins
+- **plugin-dev/extension/** – Chrome extension for testing plugins during development
+
+The Plugin Manager communicates with ONLYOFFICE editors via postMessage API and loads plugin metadata from `sdkjs-plugins/content/`.
+
+### 2.3 packer/ – Plugin Packaging Tools
+
+**pack.py** – Python script for packaging plugins into `.plugin` archives. Key features:
+- Excludes development files (`node_modules/`, `.dev/`, `deploy/`)
+- Replaces HTML path references for local testing
+- Supports both old and new packaging modes
+- Creates artifacts in `artifacts/` directory
+
+### 2.4 embed/ – Embedding Resources
+
+Likely contains resources for embedding the Plugin Manager into external websites or documentation.
+
+### 2.5 discussions-icons/ – Forum Icons
+
+Icons used in ONLYOFFICE discussion forums, possibly for plugin-related discussions.
+
+### 2.6 storybook/ – Component Documentation
+
+UI component documentation for the Plugin Manager React components.
 
 ---
 
@@ -88,66 +125,207 @@ onlyoffice.github.io/
 
 ### 3.1 Plugin Components
 
-A typical ONLYOFFICE plugin consists of:
+A standard ONLYOFFICE plugin consists of these core files:
 
-1. **Manifest** (`config.json`) — Defines plugin metadata:
-   ```json
-   {
-     "name": "AI Assistant",
-     "guid": "asc.{XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}",
-     "version": "1.0.0",
-     "baseUrl": "https://plugins.onlyoffice.com/ai-assistant",
-     "initDataType": "none",
-     "initData": "",
-     "store": {
-       "background": "#FFFFFF",
-       "screenshots": [],
-       "icons": {},
-       "categories": ["ai", "assistant"]
-     }
-   }
-   ```
+#### 3.1.1 config.json – Plugin Manifest
+```json
+{
+  "name": "AI Assistant",
+  "guid": "asc.{9DC93CDB-B576-4F0C-B55E-FCC9C48DD007}",
+  "version": "1.0.0",
+  "minVersion": "8.2.0",
+  "variations": [
+    {
+      "description": "AI-powered assistance for documents",
+      "url": "index.html",
+      "icons": "resources/%theme-type%(light|dark)/icon%scale%(default).%extension%(png)",
+      "EditorsSupport": ["word", "cell", "slide", "pdf"],
+      "type": "background",
+      "store": {
+        "background": {"light": "linear-gradient(...)", "dark": "linear-gradient(...)"},
+        "screenshots": ["resources/store/screenshots/screen_1.png"],
+        "icons": {"light": "resources/store/icons", "dark": "resources/store/icons"},
+        "categories": ["ai", "work", "recommended"]
+      }
+    }
+  ]
+}
+```
 
-2. **Plugin Class** (`plugin.js`) — Main plugin logic:
-   ```javascript
-   class AIAssistantPlugin extends Asc.plugin {
-     constructor() {
-       super();
-       this.init = this.init.bind(this);
-     }
-     
-     init() {
-       // Register toolbar buttons, event handlers
-     }
-     
-     onAppReady() {
-       // Plugin initialization when editor is ready
-     }
-   }
-   ```
+**Key fields:**
+- `guid` – Globally unique identifier (must start with `asc.`)
+- `variations` – Different plugin modes (usually one)
+- `EditorsSupport` – Which editors support the plugin (`word`, `cell`, `slide`, `pdf`)
+- `type` – `background` (no UI), `panel` (sidebar), or `modal` (dialog)
+- `store` – Marketplace presentation (background gradient, screenshots, icons, categories)
 
-3. **UI Components** (`index.html`, `styles.css`) — User interface
+#### 3.1.2 plugin.js – Main Plugin Logic
 
-### 3.2 Integration with ONLYOFFICE Docs
+Extends `Asc.plugin` class and implements lifecycle methods:
 
-Plugins integrate via the `Asc.plugin` API:
-- **Toolbar buttons** — Add buttons to editor toolbar
-- **Context menus** — Add items to right-click menus
-- **Event handlers** — Respond to editor events (document open, save, selection change)
-- **API access** — Interact with document content via `Asc.scope` API
+```javascript
+class MyPlugin extends Asc.plugin {
+  constructor() {
+    super();
+  }
+  
+  init() {
+    // Register toolbar buttons, event handlers
+    this.addButton({
+      icon: "my-icon",
+      hint: "My Plugin",
+      onClick: this.showUI.bind(this)
+    });
+  }
+  
+  onAppReady() {
+    // Editor is ready
+  }
+  
+  showUI() {
+    // Show plugin UI
+    this.showDialog("index.html", { width: 400, height: 300 });
+  }
+}
+```
 
-### 3.3 Plugin Loading Sequence
+#### 3.1.3 index.html – User Interface
+
+HTML file that defines the plugin UI. Can include:
+- Forms for user input
+- Results display areas
+- Interactive elements
+- Embedded scripts and styles
+
+#### 3.1.4 styles.css – Styling
+
+CSS styles for the plugin UI. Supports theme-aware styling using CSS variables.
+
+#### 3.1.5 translations/ – Localization
+
+JSON files for multi-language support:
+- `en.json`, `ru.json`, `de.json`, etc.
+- Key-value pairs for all user-facing text
+
+### 3.2 Plugin Types
+
+1. **Background Plugins** (`type: "background"`) – No visible UI, run in background
+2. **Panel Plugins** (`type: "panel"`) – Appear as sidebars (e.g., AI chat sidebar)
+3. **Modal Plugins** (`type: "modal"`) – Show dialog windows
+4. **Toolbar Plugins** – Add buttons to editor toolbar (via `buttons` configuration)
+
+### 3.3 Integration with ONLYOFFICE Editors
+
+Plugins interact with editors via the `Asc` API:
+
+- **Asc.plugin** – Base class for all plugins
+- **Asc.scope** – Access to editor content and selection
+- **Asc.editor** – Editor instance methods
+- **Asc.plugin.executeMethod()** – Execute editor commands
+
+Common operations:
+- Get selected text/cells/slides
+- Insert content into document
+- Modify formatting
+- Create charts, tables, images
+- Register custom spreadsheet functions
+
+### 3.4 Plugin Loading Sequence
 
 ```
-ONLYOFFICE Docs loads → Checks for enabled plugins → Downloads plugin bundles → 
+Editor starts → Checks enabled plugins → Downloads plugin bundles → 
 Initializes plugin classes → Calls init() → Adds UI elements → Plugin ready
 ```
 
+Plugins are loaded asynchronously. Each plugin runs in its own iframe for isolation.
+
 ---
 
-## 4. Plugin Development Workflow
+## 4. Plugin Manager (store/) Architecture
 
-### 4.1 Setting Up Development Environment
+### 4.1 Technology Stack
+
+- **React** – UI components
+- **Google Closure Compiler** – JavaScript minification and bundling
+- **CSS3** – Styling with theme support (light/dark)
+- **PostMessage API** – Communication with parent editor window
+
+### 4.2 Key Components
+
+1. **Plugin Listing** – Grid/list view of available plugins with search and filtering
+2. **Plugin Details** – Detailed view with screenshots, description, version info
+3. **Installation Manager** – Handles install/update/remove operations
+4. **Category Navigation** – Browse plugins by category (ai, diagrams, themes, etc.)
+5. **Settings** – Plugin configuration and preferences
+
+### 4.3 Configuration
+
+`store/config.json` – Maps plugin directory names to discussion forum IDs:
+```json
+[
+  { "name": "ai", "discussion": "248" },
+  { "name": "chess", "discussion": "246" },
+  ...
+]
+```
+
+### 4.4 Build Process
+
+```bash
+# Build the Plugin Manager
+cd store/
+# Uses scripts/build.js with Google Closure Compiler
+```
+
+The build process:
+1. Compiles React components with Closure Compiler
+2. Bundles CSS and assets
+3. Generates production-ready files in `dist/` (or similar)
+
+### 4.5 Development Tools
+
+`store/plugin-dev/extension/` – Chrome extension for testing plugins:
+- Injects local plugin code into Plugin Manager
+- Allows testing without deploying to GitHub Pages
+- Requires setting `DeveloperMarketplaceUrl` in localStorage
+
+---
+
+## 5. Plugin Packaging and Deployment
+
+### 5.1 Packer Script (`packer/pack.py`)
+
+**Purpose:** Create `.plugin` archives for distribution.
+
+**Usage:**
+```bash
+python packer/pack.py [--old-mode]
+```
+
+**Process:**
+1. Scans `sdkjs-plugins/content/` for plugin directories
+2. Applies exclusion patterns (`.dev/`, `node_modules/`, `deploy/`)
+3. Replaces HTML path references for local testing
+4. Creates ZIP archive with `.plugin` extension
+5. Optionally saves to `deploy/` directory within each plugin folder
+
+### 5.2 Deployment Workflow
+
+1. **Development** – Create plugin in `sdkjs-plugins/content/<category>/<plugin-name>/`
+2. **Local Testing** – Use Chrome extension or desktop editor testing
+3. **Packaging** – Run packer script to create `.plugin` file
+4. **GitHub Pages** – Enable GitHub Pages on fork for web testing
+5. **Submission** – Add plugin to `store/config.json` and create PR
+
+### 5.3 Update Mechanism
+
+Plugins are versioned via `config.json` → `version` field. The Plugin Manager checks versions and notifies users of updates.
+
+---
+
+## 6. Development Workflow
+
+### 6.1 Setting Up Development Environment
 
 ```bash
 # Clone our fork
@@ -159,39 +337,58 @@ git checkout internal-docs
 
 # Create feature branch for new plugin
 git checkout main
+git pull upstream master
 git checkout -b feature/ai-spreadsheet-plugin
 ```
 
-### 4.2 Creating a New Plugin
+### 6.2 Creating a New Plugin
 
-1. **Choose plugin category** (e.g., `sdkjs-plugins/content/ai/`)
-2. **Create plugin structure**:
-   ```bash
-   mkdir -p sdkjs-plugins/content/ai/spreadsheet-assistant
-   cd sdkjs-plugins/content/ai/spreadsheet-assistant
-   touch config.json plugin.js index.html styles.css
-   mkdir translations
-   ```
+1. **Choose category** – `sdkjs-plugins/content/ai/` for AI plugins
+2. **Create plugin structure:**
+```bash
+mkdir -p sdkjs-plugins/content/ai/spreadsheet-assistant
+cd sdkjs-plugins/content/ai/spreadsheet-assistant
+touch config.json plugin.js index.html styles.css
+mkdir -p translations resources/{light,dark} resources/store/{screenshots,icons}
+```
 
 3. **Implement plugin logic** following existing plugin patterns
+4. **Add localization** in `translations/`
+5. **Create icons** for light/dark themes at multiple scales (1x, 1.25x, 1.5x, 1.75x, 2x)
+6. **Add screenshots** for Plugin Manager
 
-### 4.3 Testing Plugins
+### 6.3 Testing Plugins
 
-**Local testing:**
-1. Build plugin bundle (if required)
-2. Load in ONLYOFFICE Docs test environment
-3. Use browser developer tools for debugging
+**Desktop Testing:**
+1. Package plugin: `python packer/pack.py`
+2. Install in ONLYOFFICE Desktop Editors (rename `.zip` to `.plugin`)
+3. Use developer console (F1) for debugging
 
-**Integration testing:**
+**Web Testing:**
+1. Enable GitHub Pages on fork
+2. Use Chrome extension from `store/plugin-dev/extension/`
+3. Set `DeveloperMarketplaceUrl` in localStorage
+4. Load Plugin Manager in Document Server
+
+**Integration Testing:**
 1. Deploy to test ONLYOFFICE Document Server
-2. Test with Nextcloud integration
+2. Test with Nextcloud/ownCloud integration
 3. Validate security and performance
+
+### 6.4 Code Quality Requirements
+
+- Follow ONLYOFFICE plugin API conventions
+- Support light/dark themes
+- Provide complete translations for major languages
+- Include CHANGELOG.md with version history
+- Add comprehensive store configuration (background, screenshots, icons, categories)
+- Ensure accessibility (WCAG 2.1 AA)
 
 ---
 
-## 5. Contributing to Upstream (ONLYOFFICE)
+## 7. Contributing to Upstream (ONLYOFFICE)
 
-### 5.1 Our Branch Strategy
+### 7.1 Our Branch Strategy
 
 ```
 main                    ──→ tracks upstream (ONLYOFFICE) - NO internal docs
@@ -200,7 +397,7 @@ main                    ──→ tracks upstream (ONLYOFFICE) - NO internal doc
 └── feature/plugin-2   ──→ submit PRs from these branches
 ```
 
-### 5.2 Submitting Plugin Pull Requests
+### 7.2 Submitting Plugin Pull Requests
 
 **Process:**
 1. Develop plugin in `feature/` branch
@@ -208,13 +405,13 @@ main                    ──→ tracks upstream (ONLYOFFICE) - NO internal doc
 3. Remove any internal documentation from commit
 4. Push to our fork: `git push origin feature/ai-spreadsheet-plugin`
 5. Create PR to ONLYOFFICE:
-   - **Base repository:** ONLYOFFICE/onlyoffice.github.io
-   - **Base branch:** master
-   - **Head repository:** Comfac-Global-Group/onlyoffice.github.io
-   - **Compare branch:** feature/ai-spreadsheet-plugin
+   - **Base repository:** `ONLYOFFICE/onlyoffice.github.io`
+   - **Base branch:** `master`
+   - **Head repository:** `Comfac-Global-Group/onlyoffice.github.io`
+   - **Compare branch:** `feature/ai-spreadsheet-plugin`
 6. Include plugin documentation and test results
 
-### 5.3 Keeping Fork Updated
+### 7.3 Keeping Fork Updated
 
 **Monthly sync with upstream:**
 ```bash
@@ -235,9 +432,9 @@ git merge main --no-ff
 
 ---
 
-## 6. Internal Branch Strategy for Comfac-Global-Group
+## 8. Internal Branch Strategy for Comfac-Global-Group
 
-### 6.1 Branch Purposes
+### 8.1 Branch Purposes
 
 | Branch | Purpose | Merge To Upstream? |
 |--------|---------|-------------------|
@@ -246,7 +443,7 @@ git merge main --no-ff
 | **feature/*** | Plugin development | Yes (plugin code only) |
 | **experimental/*** | Experimental plugins, not ready for upstream | No |
 
-### 6.2 Workflow for Staff/Interns
+### 8.2 Workflow for Staff/Interns
 
 **Getting started:**
 ```bash
@@ -264,11 +461,11 @@ git checkout -b feature/your-plugin
 
 **Making changes:**
 1. Edit plugin files in `sdkjs-plugins/`
-2. Test locally
+2. Test locally using desktop editors or web testing
 3. Commit changes: `git commit -m "Add AI spreadsheet assistant plugin"`
 4. Push to fork: `git push -u origin feature/your-plugin`
 
-### 6.3 Protecting Internal Documentation
+### 8.3 Protecting Internal Documentation
 
 - **.gitattributes** marks `RepoAnalysis.md` and `HowthisWorks.md` as `-export-ignore`
 - These files never leave our `internal-docs` branch
@@ -276,332 +473,83 @@ git checkout -b feature/your-plugin
 
 ---
 
-## 7. See Also
+## 9. See Also
 
-- **[HowthisWorks.md](./HowthisWorks.md)** — Beginner-friendly guide to ONLYOFFICE plugin development
-- **[ONLYOFFICE Plugin API Documentation](https://api.onlyoffice.com/plugin/)** — Official plugin development reference
-- **[ONLYOFFICE Plugin Development Guide](https://github.com/ONLYOFFICE/sdkjs-plugins)** — SDK and examples
-- **[ONLYOFFICE Nextcloud Integration](../onlyoffice-nextcloud/RepoAnalysis.md)** — How plugins integrate with Nextcloud
-- **[AI Prompt Function FRD](../onlyoffice-nextcloud/AI-prompt-function-for-spreadsheet-plugin-FRD.md)** — Requirements for AI spreadsheet plugin
+- **[HowthisWorks.md](./HowthisWorks.md)** – Beginner-friendly guide to ONLYOFFICE plugin development
+- **[ONLYOFFICE Plugin API Documentation](https://api.onlyoffice.com/plugin/)** – Official plugin development reference
+- **[ONLYOFFICE Plugin Development Guide](https://github.com/ONLYOFFICE/sdkjs-plugins)** – SDK and examples
+- **[AI Prompt Function FRD](../onlyoffice-nextcloud/AI-prompt-function-for-spreadsheet-plugin-FRD.md)** – Requirements for AI spreadsheet plugin (to be updated for plugin architecture)
 
 **Internal Note:** This documentation is for Comfac-Global-Group team use only. Never merge `internal-docs` branch upstream or include these files in PRs to ONLYOFFICE.
 
-## 3. How It Works — The Big Picture
-
-```
-┌─────────────────────────────────────────────────────────┐
-│  User's Browser                                         │
-│  ┌─────────────────────────────────────────────────┐    │
-│  │  Nextcloud Files UI                             │    │
-│  │  (main.js adds "Edit in ONLYOFFICE" actions)    │    │
-│  └──────────────────┬──────────────────────────────┘    │
-│                     │ click                              │
-│  ┌──────────────────▼──────────────────────────────┐    │
-│  │  Editor Page (editor.php + editor.js)           │    │
-│  │  ┌──────────────────────────────────────┐       │    │
-│  │  │  ONLYOFFICE Document Editor iframe   │       │    │
-│  │  │  (loaded from Document Server)       │       │    │
-│  │  └──────────────────┬───────────────────┘       │    │
-│  └─────────────────────┼───────────────────────────┘    │
-└────────────────────────┼────────────────────────────────┘
-                         │
-          ┌──────────────┼──────────────┐
-          │              │              │
-          ▼              ▼              ▼
-┌─────────────┐  ┌─────────────┐  ┌──────────────┐
-│  Nextcloud   │  │  Document   │  │  Nextcloud    │
-│  Backend     │  │  Server     │  │  Backend      │
-│ (PHP app)    │  │ (ONLYOFFICE)│  │  Callback     │
-│              │  │             │  │              │
-│ GET config   │  │ Serves      │  │ POST /track  │
-│ GET file URL │  │ editor UI   │  │ (save changes│
-│ JWT token    │  │ Converts    │  │  on close)   │
-│ generation   │  │ files       │  │              │
-└─────────────┘  └─────────────┘  └──────────────┘
-```
-
-### Document Editing Flow:
-
-1. **User clicks "Edit in ONLYOFFICE"** → `main.js` triggers navigation
-2. **EditorController** generates a JWT-signed config with document URL, permissions, user info
-3. **Editor page loads** → iframe points to ONLYOFFICE Document Server with the config
-4. **Document Server fetches the file** from Nextcloud via the download callback URL
-5. **User edits** → changes are tracked in Document Server's memory
-6. **On close/save** → Document Server POSTs the changed file back to `CallbackController.track()`
-7. **Nextcloud stores** the updated file and creates a version entry
-
 ---
 
-## 4. Backend Architecture (PHP)
+## Appendix A: Plugin Categories Reference
 
-### 4.1 Controllers (the API layer)
+| Category | Description | Example Plugins |
+|----------|-------------|-----------------|
+| **ai** | Artificial Intelligence tools | ChatGPT, translation, grammar check |
+| **diagrams** | Diagram and flowchart tools | Draw.io, diagrams.net |
+| **icons** | Icon libraries | Material icons, custom icon sets |
+| **themes** | Editor appearance themes | Dark theme, color schemes |
+| **macros** | Automation and scripting | Custom macros, automation scripts |
+| **wordpress** | WordPress integration | Publish to WordPress |
+| **youtube** | Video embedding | YouTube video insertion |
+| **zotero** | Reference management | Citation management |
+| **chess** | Games and entertainment | Chess board |
+| **speech** | Speech-related tools | Text-to-speech, speech recognition |
 
-| Controller | Routes | Purpose |
-|-----------|--------|---------|
-| **EditorController** | `/onlyoffice/{fileId}`, `/ajax/*` | Main editor — open files, save, convert, history, mentions, download |
-| **CallbackController** | `/onlyoffice/track`, `/onlyoffice/download` | Document Server callbacks — receive changes, serve files |
-| **EditorApiController** | `/api/v1/config/{fileId}` | OCS API — generate editor configuration with JWT |
-| **SettingsController** | `/ajax/settings/*` | Admin settings — server address, security, common settings |
-| **TemplateController** | `/ajax/template`, `/preview` | Template CRUD and preview |
-| **SharingApiController** | `/api/v1/shares/{fileId}` | OCS API — file share management |
-| **FederationController** | `/api/v1/key`, `/api/v1/keylock`, `/api/v1/healthcheck` | Federation key exchange and health |
-| **JobListController** | background job management | Background job scheduling |
+## Appendix B: Common Plugin Patterns
 
-### 4.2 Core Services
+### B.1 Spreadsheet Plugin Pattern
+```javascript
+// Get selected range
+const selection = Asc.scope.getSelection();
+const range = selection.getRange();
 
-| Class | Purpose |
-|-------|---------|
-| **AppConfig.php** | Central config store (~1,200 lines). Document Server URL, JWT settings, supported formats, watermarks, security, feature flags. This is the largest and most important config file. |
-| **DocumentService.php** | Connector to Document Server API. Generates revision IDs, calls conversion endpoints, manages document info requests. |
-| **Crypt.php** | JWT token generation/verification using HS256 via `firebase/php-jwt`. Every request between Nextcloud and Document Server is JWT-signed. |
-| **KeyManager.php** | Manages document keys in DB table `onlyoffice_filekey`. Tracks locks, force-save status. |
-| **FileUtility.php** | File system operations — get file info, MIME types, share management, permissions. |
-| **FileVersions.php** | Version history — stores edit records, tracks who edited when. |
-| **TemplateManager.php** | Template storage in `appdata_{instanceid}/onlyoffice/template`. CRUD for document templates. |
-| **ExtraPermissions.php** | Extended permission system — integrates with Nextcloud Talk for comments/chat during co-editing. |
-| **RemoteInstance.php** | Federated instance management — DB table `onlyoffice_instance`, health checks with 12-hour TTL cache. |
-| **Preview.php** | Generates file preview images for Nextcloud's preview system. |
+// Read cell values
+const values = range.getValues();
 
-### 4.3 Event Listeners
+// Insert formula
+Asc.editor.executeMethod("insertFormula", ["A1", "=SUM(B1:B10)"]);
 
-| Listener | Event | Purpose |
-|----------|-------|---------|
-| **FilesListener** | `LoadAdditionalScriptsEvent` | Injects `main.js` into the Files app, adds "New Document" menu items |
-| **DirectEditorListener** | `RegisterDirectEditorEvent` | Registers ONLYOFFICE as a direct editor for supported formats |
-| **ViewerListener** | `LoadViewer` | Loads editor in view-only mode |
-| **FileSharingListener** | `BeforeTemplateRenderedEvent` | Adds sharing panel to editor |
-| **CreateFromTemplateListener** | `FileCreatedFromTemplateEvent` | Handles new-file-from-template flow |
-| **ContentSecurityPolicyListener** | `AddContentSecurityPolicyEvent` | Adds Document Server domain to CSP whitelist |
-| **WidgetListener** | `HttpBeforeTemplateRenderedEvent` | Dashboard widget |
-| **DocumentUnsavedListener** | custom event | Fires notifications for unsaved documents |
-
-### 4.4 Database Tables
-
-| Table | Columns | Purpose |
-|-------|---------|---------|
-| `onlyoffice_filekey` | `file_id` (PK), `key`, `lock`, `fs` | Document identifiers, edit locks, force-save flags |
-| `onlyoffice_instance` | `remote`, `expire`, `status` | Federated instance health tracking |
-| `onlyoffice_extraperm` | share-based | Extended co-editing permissions |
-
----
-
-## 5. Frontend Architecture (JavaScript)
-
-### 5.1 Webpack Entry Points
-
-| Entry | File | Purpose |
-|-------|------|---------|
-| `main` | `src/main.js` | **Core integration** — registers file actions ("Edit in ONLYOFFICE"), new-document menu items (DOCX/XLSX/PPTX/PDF), context menus in the Files app |
-| `editor` | `src/editor.js` | **Editor page** — fetches config via AJAX, initializes ONLYOFFICE Document API iframe, manages editor lifecycle |
-| `settings` | `src/settings.js` | **Admin panel** — Document Server URL, JWT secret, format toggles, watermarks, security |
-| `share` | `src/share.js` | **Sharing sidebar** — share links, permissions for co-editing |
-| `viewer` | `src/viewer.js` | **Read-only viewer** — opens documents in view mode |
-| `template` | `src/template.js` | **Template picker** — select/create from templates |
-| `desktop` | `src/desktop.js` | **Desktop client** — integration with Nextcloud desktop app |
-| `directeditor` | `src/directeditor.js` | **Direct editing** — token-based editing without standard Files UI |
-| `listener` | `src/listener.js` | **Event bridge** — handles editor close, save-as, image insertion, mail merge |
-
-### 5.2 Key Frontend Dependencies
-
-| Package | Purpose |
-|---------|---------|
-| `@nextcloud/files` | File actions API, new-file menu registration |
-| `@nextcloud/auth` | Authentication tokens |
-| `@nextcloud/initial-state` | Server → client state transfer (settings, config) |
-| `@nextcloud/l10n` | Localization/translation |
-| `@nextcloud/router` | URL generation for Nextcloud routes |
-| `@nextcloud/sharing` | Sharing UI integration |
-| `@nextcloud/event-bus` | Cross-component events |
-| `vue@^2.7` | UI framework |
-
----
-
-## 6. Supported File Types
-
-### Editable
-| Category | Formats |
-|----------|---------|
-| Documents | DOCX, ODT, RTF, TXT, DOCXF (forms) |
-| Spreadsheets | XLSX, ODS, CSV |
-| Presentations | PPTX, ODP |
-| PDFs | PDF (with form editing) |
-
-### View-Only / Convertible
-| Category | Formats |
-|----------|---------|
-| Documents | EPUB, FB2, HTML, HWP, HWPX, Pages, MD |
-| Spreadsheets | Numbers |
-| Presentations | Keynote |
-| Drawings | VSDX, VSSX, VSTX, ODG |
-| Images | TIFF, SVG |
-
----
-
-## 7. Security Architecture
-
-### JWT Authentication
-- **Algorithm:** HS256 (HMAC SHA-256) via `firebase/php-jwt`
-- Every request between Nextcloud ↔ Document Server carries a JWT token
-- Configurable secret, expiry, and leeway (clock skew tolerance)
-
-### Content Security Policy
-- `ContentSecurityPolicyListener` dynamically adds the Document Server domain to Nextcloud's CSP
-- Required because the editor runs in an iframe from a different origin
-
-### File Locking
-- Database-tracked locks prevent conflicting edits
-- Automatic cleanup via `EditorsCheck` background job
-
-### Watermarks
-- Admin-configurable text, transparency, angle, color
-- Can be applied per user/group/share type
-
----
-
-## 8. Configuration Options (Admin Settings)
-
-| Setting | Description |
-|---------|-------------|
-| Document Server address | External URL for the ONLYOFFICE Docs server |
-| Internal Server address | URL used for server-to-server communication (if different) |
-| Storage address | URL the Document Server uses to reach Nextcloud |
-| JWT Secret | Shared secret for token signing |
-| JWT Expiry | Token lifetime |
-| Editable formats | Which formats open in edit mode (vs. view) |
-| Supported conversions | Which format conversions are available |
-| Watermark settings | Text, transparency, angle, color |
-| Same-tab editing | Open editor in same tab or new tab |
-| Advanced sidebar | Show document info sidebar |
-| Live view for shares | Allow live viewing of shared documents |
-| Demo server | Use ONLYOFFICE demo server (for testing) |
-
----
-
-## 9. Build System
-
-### Build Commands
-```bash
-npm install          # Install JS dependencies
-npm run build        # Production webpack build
-npm run dev          # Development build with watch
-composer install     # Install PHP dependencies (firebase/php-jwt)
+// Create chart
+Asc.editor.executeMethod("createChart", [{
+  type: "bar",
+  data: values,
+  series: ["Sales"],
+  categories: ["Q1", "Q2", "Q3", "Q4"]
+}]);
 ```
 
-### CI/CD Workflows (`.github/workflows/`)
-| Workflow | Purpose |
-|----------|---------|
-| `lint-eslint.yml` | JavaScript linting |
-| `lint-phpcs.yml` | PHP CodeSniffer |
-| `lint-php.yml` | PHP syntax validation |
-| `artifact.yml` | Build release artifacts |
-| `release.yml` | Automated releases |
-| `create-tag.yml` | Git tag creation |
-
----
-
-## 10. Common Contribution Areas
-
-### Easy / Good First Issues
-
-| Area | What To Do | Files |
-|------|-----------|-------|
-| **Translations** | Add/improve translations for your language | `l10n/*.json`, `l10n/*.js` |
-| **CSS fixes** | Fix styling issues, dark mode support | `css/*.css` |
-| **Format support** | Add new file format icons or MIME mappings | `img/`, `lib/AppConfig.php` |
-| **Documentation** | Improve README, add setup guides | `README.md` |
-
-### Medium Complexity
-
-| Area | What To Do | Files |
-|------|-----------|-------|
-| **New file actions** | Add context menu items in Files app | `src/main.js` |
-| **Settings UI** | Add new admin settings options | `src/settings.js`, `templates/settings.php`, `lib/Controller/SettingsController.php` |
-| **Template improvements** | Better template picker, categories | `src/template.js`, `lib/TemplateManager.php` |
-| **Sharing enhancements** | Improve co-editing permission UI | `src/share.js`, `lib/ExtraPermissions.php` |
-| **Preview generation** | Improve thumbnail quality/formats | `lib/Preview.php` |
-
-### Advanced
-
-| Area | What To Do | Files |
-|------|-----------|-------|
-| **Editor configuration** | Add new Document Server config options to the editor setup | `lib/Controller/EditorController.php`, `lib/Controller/EditorApiController.php` |
-| **Callback handling** | Handle new Document Server callback events | `lib/Controller/CallbackController.php` |
-| **Federation** | Improve cross-instance editing | `lib/RemoteInstance.php`, `lib/Controller/FederationController.php` |
-| **Performance** | Optimize file locking, key management | `lib/KeyManager.php`, `lib/Cron/EditorsCheck.php` |
-| **Security** | JWT improvements, CSP hardening | `lib/Crypt.php`, `lib/Listeners/ContentSecurityPolicyListener.php` |
-| **Version history** | Improve diff/restore functionality | `lib/FileVersions.php`, editor history endpoints |
-| **Controller features** | Add new API endpoints | `lib/Controller/`, `appinfo/routes.php` |
-
-### Architecture Changes
-
-| Area | What To Do | Files |
-|------|-----------|-------|
-| **Vue 3 migration** | Upgrade from Vue 2.7 to Vue 3 | `src/`, `package.json`, `webpack.js` |
-| **TypeScript** | Add type safety to frontend | `src/*.js` → `src/*.ts` |
-| **Database schema** | New tables for features | `lib/Migration/` |
-| **New Nextcloud APIs** | Adopt newer NC framework features | `lib/Listeners/`, `lib/AppInfo/Application.php` |
-
----
-
-## 11. Development Setup
-
-### Prerequisites
-- Nextcloud 33 instance (dev environment)
-- ONLYOFFICE Document Server (or use demo mode)
-- PHP 8.1+, Node.js 18+, npm
-
-### Quick Start
-```bash
-# Clone into Nextcloud apps directory
-cd /path/to/nextcloud/apps
-git clone https://github.com/xunema/onlyoffice-nextcloud.git onlyoffice
-
-# Install dependencies
-cd onlyoffice
-composer install
-npm install
-
-# Build frontend
-npm run build
-
-# Enable app
-cd /path/to/nextcloud
-php occ app:enable onlyoffice
-
-# Configure Document Server URL in Admin → ONLYOFFICE
+### B.2 AI Integration Pattern
+```javascript
+// Call external AI API
+async function callAI(prompt, context) {
+  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: "gpt-4", messages: [{ role: "user", content: prompt }] })
+  });
+  return response.json();
+}
 ```
 
-### Development Workflow
-```bash
-npm run dev          # Watch mode — rebuilds on file changes
-# Edit PHP files — changes are immediate (no build needed)
-# Edit JS/Vue files — webpack rebuilds automatically
+### B.3 Localization Pattern
+```javascript
+// Load translations
+const translations = await fetch("translations/en.json").then(r => r.json());
+
+// Use translated text
+function t(key) {
+  return translations[key] || key;
+}
+
+// In UI
+document.getElementById("title").textContent = t("plugin_title");
 ```
 
 ---
 
-## 12. Key Files to Read First
-
-If you're new to this codebase, read these in order:
-
-1. **`appinfo/info.xml`** — What this app is, what it requires
-2. **`appinfo/routes.php`** — All URL routes (the API surface)
-3. **`lib/AppConfig.php`** — Configuration options (largest file, central to everything)
-4. **`lib/Controller/EditorController.php`** — Main editor logic (~1,500 lines)
-5. **`lib/Controller/CallbackController.php`** — How Document Server communicates back (~1,000 lines)
-6. **`src/main.js`** — How the app integrates into Nextcloud Files
-7. **`src/editor.js`** — How the editor page works
-8. **`templates/editor.php`** — The editor HTML template
-9. **`lib/Crypt.php`** — JWT security
-10. **`webpack.js`** — Frontend build configuration
-
----
-
-## See Also
-
-- **[HowthisWorks.md](./HowthisWorks.md)** — Beginner-friendly overview of the ONLYOFFICE Nextcloud integration
-- **[AI-prompt-function-for-spreadsheet-plugin-FRD.md](./AI-prompt-function-for-spreadsheet-plugin-FRD.md)** — Requirements and architecture for AI prompt function module
-- **[ONLYOFFICE Plugin API](https://api.onlyoffice.com/plugin/)** — Documentation for extending the editor
-- **[Nextcloud App Development](https://docs.nextcloud.com/server/latest/developer_manual/)** — Guide for Nextcloud app development
-
-**Terminology Note:** In Nextcloud, what users often call "plugins" are officially called "apps". This repository is a Nextcloud app that integrates ONLYOFFICE Docs.
+*Last updated: March 29, 2026*
+*Maintained by: Comfac-Global-Group Technical Documentation Team*
